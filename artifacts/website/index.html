@@ -374,6 +374,11 @@
   .vclose:hover, .vclose:focus-visible { border-color: var(--accent); color: var(--accent); }
   .vfoot { display: flex; justify-content: center; margin-top: 18px; }
   @media (max-width: 600px) { .hi { padding: 100px 0 56px; } .hi-ctas { flex-direction: column; } .hi-ctas .btn { justify-content: center; } .vclose { top: -48px; } }
+  /* Phones: vertical (9:16) videos */
+  .pvid video.is-vertical { aspect-ratio: 9/16; width: min(100%, calc(76svh * 9 / 16)); margin: 0 auto; }
+  .vmodal.is-vertical .vbox { width: min(100%, calc((100svh - 210px) * 9 / 16)); }
+  .vmodal.is-vertical .vbox video { aspect-ratio: 9/16; }
+  .vmodal.is-vertical .vfoot .btn { width: 100%; justify-content: center; padding: 15px 10px; letter-spacing: 0.1em; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -393,7 +398,7 @@
     <h1 class="disp">AI agents that run the busywork. <span>You run the business.</span></h1>
     <div class="hi-ctas">
       <a href="#checkup" class="btn btn-primary">Get your free SEO check-up →</a>
-      <button type="button" class="btn btn-ghost play-btn" id="open-video" aria-haspopup="dialog"><span class="pi" aria-hidden="true">▶</span>Watch the overview · 82s</button>
+      <button type="button" class="btn btn-ghost play-btn" id="open-video" aria-haspopup="dialog"><span class="pi" aria-hidden="true">▶</span>Watch the overview · <span id="ov-dur" data-desktop="82s" data-mobile="33s">82s</span></button>
     </div>
     <p class="hi-note">Free check-up · Your report within 24 hours</p>
   </div>
@@ -401,7 +406,7 @@
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="783LABS overview video" hidden>
   <div class="vbox">
     <button type="button" class="vclose" id="close-video" aria-label="Close video">✕</button>
-    <video id="ov" controls playsinline preload="none" poster="/media/overview-poster.jpg"><source src="/media/783labs-overview.mp4" type="video/mp4"></video>
+    <video id="ov" controls playsinline preload="none" poster="/media/overview-poster.jpg" data-mobile="/media/overview-mobile.mp4" data-mobile-poster="/media/overview-mobile-poster.jpg"><source src="/media/783labs-overview.mp4" type="video/mp4"></video>
     <div class="vfoot"><a href="#checkup" class="btn btn-primary" id="vcta">Get your free SEO check-up →</a></div>
   </div>
 </div>
@@ -422,7 +427,7 @@
       <!-- 1 SEO -->
       <article class="prod" id="seo">
         <div class="ptab">SEO AI</div>
-        <div class="pvid"><video controls playsinline preload="none" poster="/media/seo-poster.jpg" aria-label="SEO AI, 9 seconds video clip, with voiceover"><source src="/media/seo.mp4" type="video/mp4"></video></div>
+        <div class="pvid"><video controls playsinline preload="none" poster="/media/seo-poster.jpg" data-mobile="/media/seo-mobile.mp4" data-mobile-poster="/media/seo-mobile-poster.jpg" data-mobile-label="SEO AI, 17 seconds video clip, with voiceover" aria-label="SEO AI, 9 seconds video clip, with voiceover"><source src="/media/seo.mp4" type="video/mp4"></video></div>
         <div class="prod-top">
           <h3 class="disp">Get found on Google<br>and in AI answers.</h3>
           <p class="one">17 AI agents improve your website every week, each with one job.</p>
@@ -435,7 +440,7 @@
       <!-- 2 CUSTOMER SERVICE -->
       <article class="prod" id="support">
         <div class="ptab">Customer AI</div>
-        <div class="pvid"><video controls playsinline preload="none" poster="/media/customer-poster.jpg" aria-label="Customer AI, 9 seconds video clip, with voiceover"><source src="/media/customer.mp4" type="video/mp4"></video></div>
+        <div class="pvid"><video controls playsinline preload="none" poster="/media/customer-poster.jpg" data-mobile="/media/customer-mobile.mp4" data-mobile-poster="/media/customer-mobile-poster.jpg" data-mobile-label="Customer AI, 16 seconds video clip, with voiceover" aria-label="Customer AI, 9 seconds video clip, with voiceover"><source src="/media/customer.mp4" type="video/mp4"></video></div>
         <div class="prod-top">
           <h3 class="disp">Answer every customer,<br>day and night.</h3>
           <p class="one">An AI agent on your website that knows your business. <a class="live" href="https://sneakerimpact.com" target="_blank" rel="noopener">See it live on sneakerimpact.com ↗</a></p>
@@ -446,7 +451,7 @@
       <!-- 3 PROPERTY -->
       <article class="prod" id="property">
         <div class="ptab">Property AI</div>
-        <div class="pvid"><video controls playsinline preload="none" poster="/media/property-poster.jpg" aria-label="Property AI, 9 seconds video clip, with voiceover"><source src="/media/property.mp4" type="video/mp4"></video></div>
+        <div class="pvid"><video controls playsinline preload="none" poster="/media/property-poster.jpg" data-mobile="/media/property-mobile.mp4" data-mobile-poster="/media/property-mobile-poster.jpg" data-mobile-label="Property AI, 16 seconds video clip, with voiceover" aria-label="Property AI, 9 seconds video clip, with voiceover"><source src="/media/property.mp4" type="video/mp4"></video></div>
         <div class="prod-top">
           <h3 class="disp">Own the property.<br>Let AI manage the rest.</h3>
           <p class="one">Rent, repairs, leases and tenants, handled automatically.</p>
@@ -457,7 +462,7 @@
       <!-- 4 OPERATIONS -->
       <article class="prod" id="operations">
         <div class="ptab">Operations AI</div>
-        <div class="pvid"><video controls playsinline preload="none" poster="/media/operations-poster.jpg" aria-label="Operations AI, 8 seconds video clip, with voiceover"><source src="/media/operations.mp4" type="video/mp4"></video></div>
+        <div class="pvid"><video controls playsinline preload="none" poster="/media/operations-poster.jpg" data-mobile="/media/operations-mobile.mp4" data-mobile-poster="/media/operations-mobile-poster.jpg" data-mobile-label="Operations AI, 15 seconds video clip, with voiceover" aria-label="Operations AI, 8 seconds video clip, with voiceover"><source src="/media/operations.mp4" type="video/mp4"></video></div>
         <div class="prod-top">
           <h3 class="disp">Take the busywork<br>off your team.</h3>
           <p class="one">Custom agents for the tasks that eat your week.</p>
@@ -500,6 +505,37 @@
   </div>
 </footer>
 
+<script>
+// Phones get the vertical cut of each video; wider screens keep the landscape one
+{
+  const mq = matchMedia('(max-width: 600px)');
+  const vids = [...document.querySelectorAll('video[data-mobile]')];
+  const modal = document.getElementById('vmodal'), dur = document.getElementById('ov-dur');
+  for (const v of vids) {
+    v.dataset.desktop = v.querySelector('source').getAttribute('src');
+    v.dataset.desktopPoster = v.getAttribute('poster');
+    if (v.hasAttribute('aria-label')) v.dataset.desktopLabel = v.getAttribute('aria-label');
+  }
+  const apply = () => {
+    const m = mq.matches;
+    for (const v of vids) {
+      if (!v.paused) continue;
+      const src = m ? v.dataset.mobile : v.dataset.desktop, s = v.querySelector('source');
+      if (s.getAttribute('src') !== src) {
+        s.setAttribute('src', src);
+        v.setAttribute('poster', m ? v.dataset.mobilePoster : v.dataset.desktopPoster);
+        if (v.dataset.desktopLabel) v.setAttribute('aria-label', m ? v.dataset.mobileLabel : v.dataset.desktopLabel);
+        v.load();
+      }
+      v.classList.toggle('is-vertical', m);
+      if (v.id === 'ov') modal.classList.toggle('is-vertical', m);
+    }
+    if (dur) dur.textContent = m ? dur.dataset.mobile : dur.dataset.desktop;
+  };
+  apply();
+  mq.addEventListener('change', apply);
+}
+</script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   // Free SEO check-up signup: opens the visitor's email app with the sign-up filled in

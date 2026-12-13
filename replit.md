@@ -18,6 +18,7 @@ Marketing site for 783LABS: AI agents for small and mid-size businesses (SEO, cu
 
 - `artifacts/website/index.html` — the entire website (source of truth; inline CSS and JS)
 - `artifacts/website/public/media/` — product videos and their poster images, served at `/media/...`
+  - `*-mobile.mp4` / `*-mobile-poster.jpg` are vertical (9:16) cuts shown on phones (≤600px wide); a small script in `index.html` swaps them in via each video's `data-mobile` / `data-mobile-poster` attributes
 - `artifacts/website/public/favicon.svg` — favicon (lime dot on black)
 - `artifacts/api-server/` — backend API server (scaffolded, unused)
 
