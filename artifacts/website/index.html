@@ -489,6 +489,7 @@
         <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com"></label>
         <label>Website<input type="text" name="website" autocomplete="url" placeholder="yourbusiness.com"></label>
         <label>Name <span>(optional)</span><input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+        <input type="text" name="company_fax" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <button type="submit" class="btn btn-primary">Sign me up →</button>
         <p class="form-msg" role="status" aria-live="polite"></p>
         <p class="form-fine">We'll only use your email for your check-up. No spam.</p>
@@ -538,19 +539,28 @@
 </script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
-  // Free SEO check-up signup: opens the visitor's email app with the sign-up filled in
+  // Free SEO check-up signup: saved to a Google Sheet by a Google Apps Script web app
+  // (google-apps-script/signup.gs), which also emails hello@783-labs.com.
+  const SIGNUP_URL = ''; // the Apps Script web app URL, ending in /exec
   const form = document.getElementById('signup-form');
-  if (form) form.addEventListener('submit', (e) => {
+  if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const msg = form.querySelector('.form-msg');
+    const msg = form.querySelector('.form-msg'), btn = form.querySelector('button');
     const data = Object.fromEntries(new FormData(form));
     msg.className = 'form-msg';
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '')) { msg.textContent = 'Please enter a valid email.'; return; }
-    const body = encodeURIComponent('Free SEO check-up signup\n\nEmail: ' + data.email + '\nWebsite: ' + (data.website || '') + '\nName: ' + (data.name || ''));
-    const href = 'mailto:mneri2355@gmail.com?subject=Free%20SEO%20check-up%20signup&body=' + body;
-    window.location.href = href;
-    msg.className = 'form-msg ok';
-    msg.innerHTML = 'Your email app should open with your sign-up ready to send. Didn\'t open? <a href="' + href + '">Tap here</a> or email <a href="mailto:mneri2355@gmail.com">mneri2355@gmail.com</a>.';
+    btn.disabled = true; msg.textContent = 'Signing you up…';
+    try {
+      if (!SIGNUP_URL) throw new Error('no endpoint');
+      const r = await fetch(SIGNUP_URL, { method: 'POST', body: new URLSearchParams({ ...data, page: location.href }) });
+      const res = await r.json();
+      if (res.error === 'invalid_email') { msg.textContent = 'Please enter a valid email.'; return; }
+      if (!res.ok) throw new Error('not saved');
+      form.reset(); msg.className = 'form-msg ok';
+      msg.textContent = "You're on the list. We'll email you when your free SEO check-up is ready.";
+    } catch (err) {
+      msg.textContent = "Sorry, that didn't go through. Please try again in a moment, or write to us at hello@783-labs.com.";
+    } finally { btn.disabled = false; }
   });
 </script>
 <script>

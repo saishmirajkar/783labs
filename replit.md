@@ -27,7 +27,7 @@ Marketing site for 783LABS: AI agents for small and mid-size businesses (SEO, cu
 - Fixed top nav: logo, Products, Free check-up
 - Hero: headline, "Get your free SEO check-up" button, "Watch the overview" button that opens a video pop-up (`/media/783labs-overview.mp4`)
 - Products: four cards (SEO AI, Customer AI, Property AI, Operations AI), each with a short clip
-- Free SEO check-up form (`#checkup`): no backend; on submit it opens the visitor's email app with the sign-up pre-filled to mneri2355@gmail.com
+- Free SEO check-up form (`#checkup`): posts to a Google Apps Script web app (`SIGNUP_URL` in `index.html`), which adds a row to a Google Sheet and emails hello@783-labs.com. The script's code is in `google-apps-script/signup.gs` and lives in the Google Sheet (Extensions → Apps Script), not on Replit.
 - Footer
 
 ## Architecture decisions
@@ -39,4 +39,4 @@ Marketing site for 783LABS: AI agents for small and mid-size businesses (SEO, cu
 ## User preferences
 
 - UI stays exactly as designed in the version I page.
-- No backend needed — pure frontend static site. No signup API route.
+- No backend on Replit — pure frontend static site. No signup API route; sign-ups go to the Google Sheet via Apps Script.
