@@ -541,7 +541,7 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
   // Free SEO check-up signup: saved to a Google Sheet by a Google Apps Script web app
   // (google-apps-script/signup.gs), which also emails hello@783-labs.com.
-  const SIGNUP_URL = ''; // the Apps Script web app URL, ending in /exec
+  const SIGNUP_URL = 'https://script.google.com/macros/s/AKfycbxWlW1s4kE4J7yb69KZYdkD5D52r3c_ocM7F88an8ntSKCEpm20M6--eqmxIeLFDqJ62Q/exec'; // Apps Script web app
   const form = document.getElementById('signup-form');
   if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
